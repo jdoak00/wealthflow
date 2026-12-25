@@ -16,7 +16,7 @@
       --fg:#1F2A24;--muted:#7A7466;--faint:#A39C8C;
       --brand:#1F3B2D;--brand-fg:#F4EFE6;--brand-sub:#B9C9B8;
       --gold:#9C7A2E;--gold-hi:#D4B26A;
-      --pos:#3F8A4F;--neg:#B4442F;
+      --pos:#0A8F3C;--neg:#D81E1E;
       --sel-bg:#1F3B2D;--sel-fg:#F4EFE6;
       --overlay:rgba(24,28,24,.42);
       --font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
@@ -28,7 +28,7 @@
         --fg:#ECE6D8;--muted:#A19A8C;--faint:#6F6A60;
         --brand:#22402F;--brand-fg:#F1EBDD;--brand-sub:#A9BDA9;
         --gold:#D4B26A;--gold-hi:#E2C584;
-        --pos:#72C083;--neg:#E5826B;
+        --pos:#4ADE80;--neg:#FF6B57;
         --sel-bg:#D4B26A;--sel-fg:#111512;
         --overlay:rgba(0,0,0,.62);
         color-scheme:dark;
@@ -39,7 +39,7 @@
       --fg:#ECE6D8;--muted:#A19A8C;--faint:#6F6A60;
       --brand:#22402F;--brand-fg:#F1EBDD;--brand-sub:#A9BDA9;
       --gold:#D4B26A;--gold-hi:#E2C584;
-      --pos:#72C083;--neg:#E5826B;
+      --pos:#4ADE80;--neg:#FF6B57;
       --sel-bg:#D4B26A;--sel-fg:#111512;
       --overlay:rgba(0,0,0,.62);
       color-scheme:dark;
@@ -129,6 +129,7 @@
     .stack i{display:block;min-width:3px;}
     .ctiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
     .ctile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:3px;text-align:left;min-width:0;}
+    .ctile.on{border-color:var(--fg);}
     .ctile .ch{display:flex;align-items:center;gap:8px;min-width:0;margin-bottom:4px;}
     .ctile .cl{font-size:13px;font-weight:600;color:var(--muted);line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-width:0;}
     .ctile .cv{font-size:19px;font-weight:700;letter-spacing:-.02em;}
@@ -192,9 +193,6 @@
     .confirm{background:color-mix(in srgb,var(--neg) 10%,var(--card));border:1px solid color-mix(in srgb,var(--neg) 35%,var(--line));border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:14px;}
     .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 150px);background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;z-index:60;}
     .empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:8px;}
-    .donut-wrap{display:flex;justify-content:center;padding:4px 0 8px;}
-    .donut-l{font-size:11px;fill:var(--muted);font-family:var(--font);}
-    .donut-v{font-size:16px;font-weight:700;fill:var(--fg);font-family:var(--font);}
     .chart-t{font-size:10px;fill:var(--faint);font-family:var(--font);}
     .delta{font-size:11px;font-weight:600;}
     .setrow{display:flex;align-items:center;gap:12px;padding:11px 0;width:100%;text-align:left;font-size:15px;}
@@ -332,30 +330,39 @@ function lsSet(k,v){try{localStorage.setItem(k,v);}catch{memStore[k]=v;}}
 // ── Kategorie ───────────────────────────────────────────────────────────────
 // ID kategorií jsou stejná jako ve verzi 1, mění se jen název, barva a ikona.
 const BUILTIN_CATS=[
-  {id:"housing",type:"expense",label:"Bydlení a energie",icon:"house-line",color:"#7C3AED"},
-  {id:"food",type:"expense",label:"Potraviny",icon:"bowl-food",color:"#F26A1B"},
-  {id:"snacks",type:"expense",label:"Restaurace a kavárny",icon:"wine",color:"#A84B0A"},
-  {id:"shopping",type:"expense",label:"Nákupy",icon:"shopping-bag",color:"#E0A100"},
-  {id:"entertainment",type:"expense",label:"Zábava a volný čas",icon:"confetti",color:"#D6115F"},
-  {id:"media",type:"expense",label:"Předplatné",icon:"television",color:"#4338CA"},
-  {id:"investments",type:"expense",label:"Investice",icon:"chart-line-up",color:"#0284C7"},
-  {id:"car",type:"expense",label:"Auto",icon:"car",color:"#455A75"},
-  {id:"transport",type:"expense",label:"Doprava",icon:"bus",color:"#2563EB"},
-  {id:"beauty",type:"expense",label:"Péče a krása",icon:"scissors",color:"#EC4899"},
-  {id:"health",type:"expense",label:"Zdraví",icon:"pill",color:"#059669"},
-  {id:"doubek",type:"both",label:"Doubek j.d.o.o.",icon:"doubek",color:"#C98500"},
+  {id:"housing",type:"expense",label:"Bydlení a energie",icon:"house-line",color:"#6D28D9"},
+  {id:"food",type:"expense",label:"Potraviny",icon:"bowl-food",color:"#F97316"},
+  {id:"snacks",type:"expense",label:"Restaurace a kavárny",icon:"wine",color:"#B91C1C"},
+  {id:"shopping",type:"expense",label:"Nákupy",icon:"shopping-bag",color:"#E0B000"},
+  {id:"entertainment",type:"expense",label:"Zábava a volný čas",icon:"confetti",color:"#E11D8F"},
+  {id:"media",type:"expense",label:"Předplatné",icon:"television",color:"#A855F7"},
+  {id:"investments",type:"expense",label:"Investice",icon:"chart-line-up",color:"#C2410C"},
+  {id:"car",type:"expense",label:"Auto",icon:"car",color:"#7C2D12"},
+  {id:"transport",type:"expense",label:"Doprava",icon:"bus",color:"#F59E0B"},
+  {id:"beauty",type:"expense",label:"Péče a krása",icon:"scissors",color:"#FB7185"},
+  {id:"health",type:"expense",label:"Zdraví",icon:"pill",color:"#EF4444"},
+  {id:"doubek",type:"both",label:"Doubek j.d.o.o.",icon:"doubek",color:"#A16207"},
   {id:"salary",type:"income",label:"Mzda",icon:"money",color:"#16A34A"},
-  {id:"invoice",type:"income",label:"Faktury",icon:"file-text",color:"#0D9488"},
-  {id:"inv_income",type:"income",label:"Výnosy z investic",icon:"piggy-bank",color:"#65A30D"},
-  {id:"other_inc",type:"income",label:"Jiné",icon:"dots-three-outline",color:"#6B7280"},
+  {id:"invoice",type:"income",label:"Faktury",icon:"file-text",color:"#0891B2"},
+  {id:"inv_income",type:"income",label:"Výnosy z investic",icon:"piggy-bank",color:"#2563EB"},
+  {id:"other_inc",type:"income",label:"Jiné",icon:"dots-three-outline",color:"#0F766E"},
 ];
-const PALETTE=["#7C3AED","#F26A1B","#A84B0A","#E0A100","#D6115F","#4338CA","#0284C7","#455A75","#2563EB","#EC4899","#059669","#C98500","#16A34A","#0D9488","#65A30D","#C81E3A","#6B7280","#14532D"];
-// Kategorie uložené s původní tlumenou barvou se zobrazí výraznějším odstínem (data se nemění).
-const VIVID={"#6E5BA6":"#7C3AED","#C2652A":"#F26A1B","#9A6B2F":"#A84B0A","#B08A1E":"#E0A100","#B84D72":"#D6115F","#4F5BA8":"#4338CA","#2E6F8E":"#0284C7","#5F6B73":"#455A75","#3A6A93":"#2563EB","#B3637F":"#EC4899","#2F7A5A":"#059669","#B8860B":"#C98500","#3F8A4F":"#16A34A","#2A7F86":"#0D9488","#5C6F2E":"#65A30D","#8E3B46":"#C81E3A","#7A7466":"#6B7280","#1F3B2D":"#14532D"};
+// Výdaje mají teplé barvy, příjmy studené – žádná se neopakuje v obou.
+const PAL_EXP=["#6D28D9","#A855F7","#D946EF","#E11D8F","#DB2777","#FB7185","#EF4444","#B91C1C","#F97316","#C2410C","#F59E0B","#E0B000","#A16207","#7C2D12"];
+const PAL_INC=["#16A34A","#65A30D","#4D7C0F","#059669","#14B8A6","#0F766E","#0891B2","#0EA5E9","#2563EB","#1D4ED8","#475569","#334155"];
+function palOf(type){return type==="income"?PAL_INC:PAL_EXP;}
+// Barva uložená dříve, která do škály nepatří, se při zobrazení nahradí (data se nemění).
+function catColor(c,color){
+  const pal=palOf(c.type);
+  if(pal.includes(color))return color;
+  const b=BUILTIN_CATS.find(x=>x.id===c.id);
+  if(b)return b.color;
+  return pal[[...String(c.id)].reduce((s,ch)=>s+ch.charCodeAt(0),0)%pal.length];
+}
 const ICON_CHOICES=["house-line","house-simple","building-apartment","lightning","drop","wifi-high","phone","bowl-food","shopping-cart","hamburger","pizza","coffee","wine","beer-stein","shopping-bag","t-shirt","gift","tag","confetti","film-slate","music-notes","game-controller","television","book-open","graduation-cap","chart-line-up","trend-up","coins","currency-btc","piggy-bank","car","gas-pump","bus","train","bicycle","airplane-tilt","umbrella","island","globe","scissors","sparkle","flower","pill","heartbeat","first-aid-kit","barbell","soccer-ball","baby","dog","paw-print","plant","tree","wrench","hammer","shield-check","receipt","credit-card","bank","money","wallet","briefcase","file-text","hand-heart","percent","dots-three-outline"];
 const FALLBACK_CAT={id:"?",label:"Ostatní",icon:"dots-three-outline",color:"#6B7280"};
 
-function mergedCat(c,cfg){const o=(cfg.overrides||{})[c.id]||{},m={...c,...o};return {...m,color:VIVID[m.color]||m.color};}
+function mergedCat(c,cfg){const o=(cfg.overrides||{})[c.id]||{},m={...c,...o};return {...m,color:catColor(c,m.color)};}
 function catById(id,cfg){
   const b=BUILTIN_CATS.find(c=>c.id===id)||(cfg.custom||[]).find(c=>c.id===id);
   return b?mergedCat(b,cfg):{...FALLBACK_CAT,id};
@@ -632,12 +639,11 @@ function TxSheet({data,editTx,preset,onSave,onDelete,onClose}){
   const [cat,setCat]=useState(editTx?editTx.category:(preset&&preset.category)||(type==="income"?"salary":"food"));
   const [date,setDate]=useState(editTx?editTx.date:todayISO());
   const [note,setNote]=useState(editTx?(editTx.note||""):"");
-  const [regular,setRegular]=useState(editTx?!!(editTx.regular||editTx.recurringId):cat==="salary");
+
   const [err,setErr]=useState("");
   const [confirmDel,setConfirmDel]=useState(false);
   const [delInv,setDelInv]=useState(true);
-  const amtRef=useRef(null);
-  useEffect(()=>{if(!editTx&&amtRef.current){try{amtRef.current.focus();}catch{}}},[]);
+
 
   let cats=catList(type,cfg,false);
   if(!cats.find(c=>c.id===cat)&&editTx&&editTx.category===cat)cats=[...cats,catById(cat,cfg)];
@@ -647,12 +653,12 @@ function TxSheet({data,editTx,preset,onSave,onDelete,onClose}){
     setType(t);
     const list=catList(t,cfg,false);
     if(!list.find(c=>c.id===cat)){const nc=t==="income"?"salary":"food";setCat(list.find(c=>c.id===nc)?nc:(list[0]||{}).id);}
-    if(!editTx)setRegular(t==="income"&&cat==="salary");
+
   }
   // Výběr kategorie zavře číselník, aby byla vidět celá nabídka.
   function pickCat(id){
     if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
-    setCat(id);if(!editTx&&type==="income")setRegular(id==="salary");
+    setCat(id);
   }
   // Nápověda „Za co?“ z dřívějších zápisů: při psaní hledá ve všech, jinak ukáže nejčastější v kategorii.
   const q=note.trim().toLowerCase();
@@ -671,9 +677,7 @@ function TxSheet({data,editTx,preset,onSave,onDelete,onClose}){
     const a=parseAmt(amount);
     if(a<=0){setErr("Zadej částku větší než 0.");return;}
     if(!cat){setErr("Vyber kategorii.");return;}
-    const t={type,amount:a,category:cat,date,note:note.trim()};
-    if(type==="income")t.regular=regular;
-    onSave(t);
+    onSave({type,amount:a,category:cat,date,note:note.trim()});
   }
 
   const footer=[
@@ -684,7 +688,7 @@ function TxSheet({data,editTx,preset,onSave,onDelete,onClose}){
     e(Seg,{cls:"exp",value:type,onChange:switchType,options:[{v:"expense",l:"Výdaj",c:"e"},{v:"income",l:"Příjem",c:"i"}]}),
     e("div",null,
       e("div",{className:"amount-box"},
-        e("input",{ref:amtRef,id:"tx-amount",type:"text",inputMode:"decimal",enterKeyHint:"done",autoComplete:"off",placeholder:"0",value:amount,"aria-label":"Částka v Kč",
+        e("input",{id:"tx-amount",type:"text",inputMode:"decimal",enterKeyHint:"done",autoComplete:"off",placeholder:"0",value:amount,"aria-label":"Částka v Kč",
           style:{width:Math.max(1,amount.length)+0.6+"ch"},
           onChange:ev=>{setAmount(ev.target.value);setErr("");},onTouchStart:ev=>ev.currentTarget.focus()}),
         e("span",null,"Kč")),
@@ -698,7 +702,7 @@ function TxSheet({data,editTx,preset,onSave,onDelete,onClose}){
       e("input",{className:"inp",id:"tx-note",type:"text",autoComplete:"off",autoCapitalize:"sentences",enterKeyHint:"done",value:note,onChange:ev=>setNote(ev.target.value)}),
       suggestions.length>0&&e("div",{className:"chips",style:{marginTop:8}},
         ...suggestions.map(s=>e("button",{key:s.text,className:"chip",onClick:()=>setNote(s.text)},s.text)))),
-    type==="income"&&e(Toggle,{on:regular,onChange:setRegular,title:"Pravidelný příjem",sub:"Mzda, nájem od podnájemníka… Nepravidelné jsou faktury, prodeje."}),
+
     editTx&&editTx.recurringId&&e("div",{className:"muted",style:{fontSize:13,display:"flex",gap:6,alignItems:"center"}},e(Icon,{n:"arrows-clockwise",size:16}),"Zapsáno automaticky z pravidelné platby."),
     confirmDel&&e("div",{className:"confirm"},
       e("b",null,"Smazat tento záznam?"),
@@ -865,19 +869,24 @@ function RuleSheet({rule,data,onSave,onDelete,onClose}){
 // Při změně výpočtů upravit i tento text. Položka = [tučně, vysvětlení].
 const HELP=[
   {id:"home",icon:"house-simple",title:"Domů: co znamenají čísla",rows:[
-    ["Čistý majetek celkem","Peníze na účtech + Investice + Bitcoin. Domek se nepočítá."],
-    ["Investice ▲ ▼ v zeleném rámečku","O kolik se hodnota změnila od konce minulého měsíce. Každého 1. začíná od nuly. Nákup z tohoto měsíce se počítá až ode dne nákupu, vklad tedy není zisk."],
-    ["Bitcoin ▲ ▼ v zeleném rámečku","Totéž pro Bitcoin, počítáno s počtem satoshi, který máš teď."],
-    ["Procenta","+2 % znamená, že hodnota je o 2 % vyšší než na konci minulého měsíce."],
-    ["Po rozkliknutí řádku","Peníze: ke kterému dni je zadaný stav. Investice: počet titulů a celkový zisk. Bitcoin: satoshi, hodnota v $ a vložená částka."],
+    ["Majetek","Peníze + Investice + Bitcoin. Domek se nepočítá."],
+    ["Peníze","Stav, který jsi zadal v Nastavení, plus příjmy a minus výdaje zapsané potom."],
+    ["Investice","Dnešní hodnota všech titulů v Kč."],
+    ["Bitcoin","Počet satoshi × dnešní cena."],
+    ["Tento měsíc","Klepnutím na Příjmy nebo Výdaje se otevřou v Analýze."],
+  ]},
+  {id:"ana",icon:"chart-pie-slice",title:"Analýza: co znamenají čísla",rows:[
+    ["Bilance","Příjmy minus výdaje za vybraný měsíc."],
+    ["Dlaždice","Nahoře přepneš Výdaje a Příjmy. Klepnutím na dlaždici uvidíš její platby."],
+    ["Než obvykle","Porovnání s průměrem posledních 3 měsíců."],
+    ["Změna hodnoty","O kolik se za vybraný měsíc změnila hodnota Investic a Bitcoinu. Nákup z toho měsíce se počítá až ode dne nákupu, vklad tedy není zisk. Bitcoin se počítá s počtem satoshi, který máš teď."],
   ]},
   {id:"assets",icon:"wallet",title:"Majetek a Portfolio: plus a minus",rows:[
-    ["Rozdíl proti Domů","Domů ukazuje pohyb od začátku měsíce, Majetek celkový zisk od nákupu. Jedno může být v minusu a druhé v plusu."],
-    ["+ nebo − částka","Dnešní hodnota minus to, kolik jsi zaplatil."],
+    ["+ nebo − částka","Celkový zisk od nákupu: dnešní hodnota minus to, kolik jsi zaplatil."],
     ["Procenta","Zisk ÷ zaplaceno. Zaplatil jsi 10 000 Kč a dnes to má hodnotu 11 600 Kč = +16 %."],
-    ["Po rozkliknutí titulu","Počet kusů, hodnota v € nebo $ a jednotlivé nákupy. Každý nákup má vlastní procenta."],
-    ["Z výpisu XTB","Pozice převzaté z výpisu s přesným počtem kusů."],
-    ["Nákup s datem","Platba v Kč. Kusy se dopočítávají z ceny a kurzu toho dne, je to odhad."],
+    ["Rozdíl proti Analýze","Analýza ukazuje změnu za jeden měsíc, Majetek celkový zisk. Jedno může být v minusu a druhé v plusu."],
+    ["Kusy, € a $, jednotlivé nákupy","Nastavení → Úprava investic. Klepnutím na nákup ho opravíš nebo smažeš."],
+    ["Z výpisu XTB","Pozice převzaté z výpisu s přesným počtem kusů. U nákupů v Kč se kusy dopočítávají, je to odhad."],
   ]},
   {id:"buy",icon:"chart-line-up",title:"Jak zapsat nákup investice",rows:[
     ["1. Platby","Nový výdaj, kategorie Investice, do „Za co?“ název titulu."],
@@ -889,12 +898,18 @@ const HELP=[
     ["2. Počet satoshi","Jednou za měsíc ho přepiš v Nastavení → Bitcoin. Zadává se celkový počet, který máš, ne přírůstek. „Celkem vloženo“ neměň."],
     ["Zisk","Hodnota dnes minus celkem vloženo. Než satoshi přepíšeš, vypadá zisk nižší, než opravdu je."],
   ]},
-  {id:"cash",icon:"money",title:"Když nesedí peníze na účtech",rows:[
+  {id:"cash",icon:"money",title:"Když nesedí Peníze",rows:[
     ["1. Zapiš chybějící platby","Nejdřív všechny, které v aplikaci ještě nemáš."],
     ["2. Zadej skutečný stav","Nastavení → Aktuální stav peněz. Sečti účty a hotovost, bez investic a Bitcoinu. Datum nech dnešní."],
-    ["Co se změní","Jen Peníze na účtech a Čistý majetek. Platby, Analýza, Investice i Bitcoin zůstanou. Rozdíl se nezapíše jako výdaj ani příjem."],
+    ["Co se změní","Jen Peníze a Majetek celkem. Platby, Analýza, Investice i Bitcoin zůstanou. Rozdíl se nezapíše jako výdaj ani příjem."],
     ["Pozor na starší datum","Platba zapsaná později, ale se starším datem, se od peněz už neodečte. Do výdajů měsíce se započítá."],
     ["Proč to nesedí","Nezapsaná platba nebo výběr, poplatek banky, jiná výše pravidelné platby, platba zapsaná dvakrát."],
+  ]},
+  {id:"misc",icon:"list-bullets",title:"Co je v Nezařazených",rows:[
+    ["Pravidelné platby","Nastavíš jednou a zapíšou se každý měsíc samy. Když den v tomto měsíci už byl, začnou příští měsíc."],
+    ["Plán měsíčních výdajů","Tvůj seznam pravidelných výdajů. Do Plateb ani do Peněz se nezapisuje."],
+    ["Úprava investic","Oprava a mazání jednotlivých nákupů."],
+    ["Domek v Chorvatsku","Kolik jsi zaplatil. Do Majetku se nepočítá."],
   ]},
   {id:"prices",icon:"arrows-clockwise",title:"Kdy se mění ceny a kurzy",rows:[
     ["Stahování","Při otevření aplikace, nejvýš jednou za 3 hodiny. Bez internetu platí poslední stažené."],
@@ -916,7 +931,8 @@ function HelpList(){
 function CatSheet({cat,isNew,newType,onSave,onReset,onClose}){
   const builtin=!isNew&&BUILTIN_CATS.find(c=>c.id===cat.id);
   const [label,setLabel]=useState(cat?cat.label:"");
-  const [color,setColor]=useState(cat?cat.color:PALETTE[0]);
+  const pal=palOf(isNew?newType:cat.type);
+  const [color,setColor]=useState(cat?cat.color:pal[0]);
   const [icon,setIcon]=useState(cat?cat.icon:"tag");
   const [hidden,setHidden]=useState(cat?!!cat.hidden:false);
   const [err,setErr]=useState("");
@@ -928,7 +944,7 @@ function CatSheet({cat,isNew,newType,onSave,onReset,onClose}){
       e("div",null,e("div",{style:{fontWeight:700,fontSize:17}},preview.label),e("div",{className:"muted",style:{fontSize:13}},(isNew?newType:cat.type)==="income"?"Příjem":(cat&&cat.type==="both"?"Výdaj i příjem":"Výdaj")))),
     e(Field,{label:"Název"},e("input",{className:"inp",id:"cat-label",value:label,onChange:ev=>{setLabel(ev.target.value);setErr("");}})),
     err&&e("div",{className:"err"},err),
-    e(Field,{label:"Barva"},e("div",{className:"swatches"},...PALETTE.map(c=>e("button",{key:c,className:"swatch"+(color===c?" on":""),style:{"--c":c},"aria-label":"Barva "+c,onClick:()=>setColor(c)})))),
+    e(Field,{label:"Barva"},e("div",{className:"swatches"},...pal.map(c=>e("button",{key:c,className:"swatch"+(color===c?" on":""),style:{"--c":c},"aria-label":"Barva "+c,onClick:()=>setColor(c)})))),
     e(Field,{label:"Ikona"},e("div",{className:"icongrid"},...icons.map(n=>e("button",{key:n,className:"iconopt"+(icon===n?" on":""),style:{"--c":color},"aria-label":n,onClick:()=>setIcon(n)},
       n==="doubek"?e(DoubkSVG,{size:24}):e(Icon,{n,size:24}))))),
     e(Toggle,{on:hidden,onChange:setHidden,title:"Skrýt v nabídce",sub:"Staré záznamy zůstanou, jen ji nebudeš vybírat u nových."}),
@@ -937,20 +953,6 @@ function CatSheet({cat,isNew,newType,onSave,onReset,onClose}){
 }
 
 // ── Grafy ───────────────────────────────────────────────────────────────────
-function Donut({items,total,sel,onSel,label}){
-  const R=60,C=2*Math.PI*R;let off=0;
-  return e("svg",{viewBox:"0 0 170 170",width:170,height:170,role:"img","aria-label":label+" "+fmtCZK(total)},
-    e("circle",{cx:85,cy:85,r:R,fill:"none",stroke:"var(--card2)",strokeWidth:20}),
-    ...items.map(it=>{
-      const len=total?it.value/total*C:0;
-      const el=e("circle",{key:it.id,cx:85,cy:85,r:R,fill:"none",stroke:it.color,strokeWidth:sel===it.id?26:20,
-        strokeDasharray:Math.max(len-2,.5)+" "+C,strokeDashoffset:-off,transform:"rotate(-90 85 85)",
-        opacity:sel&&sel!==it.id?.28:1,style:{cursor:"pointer",transition:"opacity .2s, stroke-width .2s"},onClick:()=>onSel(sel===it.id?null:it.id)});
-      off+=len;return el;
-    }),
-    e("text",{x:85,y:79,textAnchor:"middle",className:"donut-l"},label),
-    e("text",{x:85,y:99,textAnchor:"middle",className:"donut-v num"},fmtCZK(total)));
-}
 function MonthBars({rows}){
   const W=320,H=150,base=122,top=18;
   const max=Math.max(1,...rows.flatMap(r=>[r.inc,r.exp]));
@@ -999,9 +1001,7 @@ function App(){
   const [toast,setToast]=useState("");
   const [importErr,setImportErr]=useState("");
   const [pendingImport,setPendingImport]=useState(null);
-  const [showPlan,setShowPlan]=useState(false);
-  const [openGrp,setOpenGrp]=useState(null);
-  const [openRec,setOpenRec]=useState(false);
+
   const [mkt,setMkt]=useState(()=>{try{return JSON.parse(lsGet(MKT_KEY))||null;}catch{return null;}});
   const scrollRef=useRef(null);
   const fileRef=useRef(null);
@@ -1057,12 +1057,12 @@ function App(){
 
   // ── Výpočty ──
   const mk=ym(year,month);
-  const prevMk=ym(month===0?year-1:year,month===0?11:month-1);
+
   const inMonth=(t,k)=>String(t.date).slice(0,7)===k;
   const fil=data.transactions.filter(t=>inMonth(t,mk));
   const sumOf=(list,type)=>list.filter(t=>t.type===type).reduce((s,t)=>s+(Number(t.amount)||0),0);
   const totInc=sumOf(fil,"income"),totExp=sumOf(fil,"expense"),cf=totInc-totExp;
-  const regInc=fil.filter(t=>t.type==="income"&&(t.regular||t.recurringId)).reduce((s,t)=>s+t.amount,0);
+
   // Hotovost: zadaný stav peněz k datu + pohyby zapsané po něm.
   // Bez zadaného stavu se počítá jako ve verzi 1 (startovní hodnota + vše).
   const bal=data.settings.balance;
@@ -1097,48 +1097,35 @@ function App(){
     return (i.currency||"CZK")==="CZK"?Math.round(v):Math.round(v*100)/100;
   };
   const invVal=i=>{const v=invEst(i);return v!=null?v:invManual(i);};
-  // Pohyb od začátku měsíce: každý měsíc začíná od nuly. Výchozí bod = poslední uzávěrka před 1. dnem měsíce
-  // (u nákupu z tohoto měsíce den nákupu). Počítá se v Kč včetně změny kurzu.
-  const monthStart=isoDate(new Date(now.getFullYear(),now.getMonth(),1));
-  const prevMonthEnd=isoDate(new Date(now.getFullYear(),now.getMonth(),0));
   const toCZK=(cur,day)=>{if(cur==="CZK")return 1;const f=fxSer(cur);return f?closeAt(f,day):(rates[cur]||1);};
   const invCZKAt=(i,m,day)=>invAt(i,m,day)*toCZK(i.currency||"CZK",day);
-  const tracked=data.investments.filter(i=>invMkt(i));
-  let mtdNow=0,mtdStart=0;
-  tracked.forEach(i=>{
-    const m=invMkt(i),last=m.d[m.d.length-1],bd=invBaseDate(i);
-    mtdNow+=invCZKAt(i,m,last);
-    mtdStart+=invCZKAt(i,m,bd>prevMonthEnd?bd:prevMonthEnd);
-  });
-  const mtdCZK=Math.round(mtdNow-mtdStart);
-  // Řádek do zeleného rámečku na Domů: „Investice ▲ +1 234 Kč (+0,9 %)“ (nad řádky je „Od 1. 11.“).
-  function moveLine(key,label,chg,base){
-    return e("span",{key,className:"num",style:{fontSize:16,color:"var(--brand-sub)",whiteSpace:"nowrap"}},
-      label+" ",
-      e("b",{style:{color:"var(--brand-fg)"}},(chg>=0?"▲ +":"▼ −")+fmtCZK(Math.abs(chg))+(base?" ("+(chg>=0?"+":"−")+Math.abs(chg/base*100).toFixed(1).replace(".",",")+" %)":"")));
+  // Změna hodnoty investic a Bitcoinu za vybraný měsíc v Kč včetně kurzu: konec předchozího měsíce → konec měsíce
+  // (nebo dnešek). Nákup z toho měsíce se počítá ode dne nákupu, Bitcoin s počtem satoshi, který je zadaný teď.
+  function monthMove(){
+    if(isoDate(new Date(year,month,1))>todayISO())return {};
+    const from=isoDate(new Date(year,month,0)),to=isoDate(new Date(year,month+1,0)),out={};
+    const items=data.investments.filter(i=>invMkt(i)&&invBaseDate(i)<=to);
+    if(items.length){
+      let a=0,b=0;
+      items.forEach(i=>{const m=invMkt(i),bd=invBaseDate(i);a+=invCZKAt(i,m,bd>from?bd:from);b+=invCZKAt(i,m,to);});
+      out.inv={chg:Math.round(b-a),base:a};
+    }
+    if(btc&&btc.sats>0&&btcSer&&btcSer.d[0]<=from){
+      const at=day=>btc.sats/1e8*closeAt(btcSer,day)*toCZK("EUR",day);
+      out.btc={chg:Math.round(at(to)-at(from)),base:at(from)};
+    }
+    return out;
   }
-  const dayLine=tracked.length>0&&moveLine("mtd","Investice",mtdCZK,mtdStart);
-  // Rozbalovací řádky (Domů i Majetek): vidět je název a částka, podřádek až po klepnutí.
-  // rows = [klíč, ikona, barva, název, podřádek, částka, malý text pod částkou]
-  function foldRows(rows){
-    return rows.filter(Boolean).flatMap(([k,icon,color,ttl,sub,amt,small])=>{
-      const open=openGrp===k;
-      return [e("button",{key:k,className:"row","aria-expanded":open,onClick:()=>setOpenGrp(open?null:k)},
-          e("span",{className:"cic",style:{"--c":color,width:38,height:38}},e(Icon,{n:icon,size:21})),
-          e("div",{className:"main"},e("div",{className:"ttl"},ttl)),
-          e("div",{className:"amt num"},amt,small)),
-        open&&sub&&e("div",{key:k+"-d",className:"muted num",style:{fontSize:13,padding:"0 0 10px 50px"}},sub)];
-    }).filter(Boolean);
+  const pctTxt=(chg,base)=>(chg>=0?"+":"−")+Math.abs(chg/base*100).toFixed(1).replace(".",",")+" %";
+  const gain=(chg,base)=>base?e("small",{className:chg>=0?"pos":"neg"},(chg>=0?"+":"−")+fmtCZK(Math.abs(chg))+" ("+pctTxt(chg,base)+")"):null;
+  // Řádek s ikonou, názvem a částkou (Domů, Majetek, Analýza). S onClick je z něj tlačítko.
+  function infoRow(key,icon,color,ttl,amt,{small,cls,onClick}={}){
+    return e(onClick?"button":"div",{key,className:"row",onClick},
+      e("span",{className:"cic",style:{"--c":color,width:38,height:38}},e(Icon,{n:icon,size:21})),
+      e("div",{className:"main"},e("div",{className:"ttl"},ttl)),
+      e("div",{className:"amt num "+(cls||"")},amt,small));
   }
-  // Bitcoin je vždy vidět; podřádek: satoshi a cena v USD.
-  // withGain: v Majetku pod částkou zisk oproti vložené částce (stejně jako u Investic).
-  const btcRow=(k,withGain)=>{
-    const c=btcCost,g=btcCZK-(c||0);
-    return [k,"currency-btc","#F7931A","Bitcoin",
-      btc&&btc.sats>0?Number(btc.sats).toLocaleString("cs-CZ")+" sat"+(btcSer?" · "+fmtMoney(btcUSD,"USD"):"")+(c?" · vloženo "+fmtCZK(c):""):"Počet satoshi zadáš v Nastavení → Bitcoin.",
-      btc&&btc.sats>0?(btcSer?fmtCZK(btcCZK):"…"):e("span",{className:"muted",style:{fontWeight:500}},"nezadáno"),
-      withGain&&c&&btcCZK?e("small",{className:g>=0?"pos":"neg"},(g>=0?"+":"−")+fmtCZK(Math.abs(g))+" ("+(g>=0?"+":"−")+Math.abs(g/c*100).toFixed(1).replace(".",",")+" %)"):null];
-  };
+  const btcAmt=()=>btc&&btc.sats>0?(btcSer?fmtCZK(btcCZK):"…"):e("span",{className:"muted",style:{fontWeight:500}},"nezadáno");
   const invCZK=i=>invVal(i)*(rates[i.currency||"CZK"]||1);
   // Nákup v Kč: u pozic z XTB podle kurzu ze dne nákupu, jinak současným kurzem.
   const invCostK=i=>i.costCZK!=null?Number(i.costCZK):invCost(i)*(rates[i.currency||"CZK"]||1);
@@ -1184,21 +1171,19 @@ function App(){
   // Bitcoin: zvlášť od investic, ale patří do čistého majetku. Cena BTC v € × kurz €/Kč.
   const btcSer=mkt&&mkt.markets.btc&&mkt.markets.btc.c.length?mkt.markets.btc:null;
   const btcCZK=btc&&btc.sats>0&&btcSer?Math.round(btc.sats/1e8*btcSer.c[btcSer.c.length-1]*rates.EUR):0;
-  const btcUSD=btcCZK&&rates.USD?Math.round(btcCZK/rates.USD):0;
+
   // Vloženo do Bitcoinu = ručně zadaný základ + výdaje s poznámkou „Bitcoin“ zapsané po jeho zadání.
   const btcAdded=btc&&btc.costCZK&&btc.costAt?data.transactions
     .filter(t=>t.type==="expense"&&/bitcoin/i.test(t.note||"")&&t.created&&t.created>btc.costAt)
     .reduce((s,t)=>s+(Number(t.amount)||0),0):0;
   const btcCost=btc&&btc.costCZK?btc.costCZK+btcAdded:0;
-  // Bitcoin od začátku měsíce: stejný počet satoshi, cena a kurz na konci minulého měsíce.
-  const btcStart=btcCZK?btc.sats/1e8*closeAt(btcSer,prevMonthEnd)*toCZK("EUR",prevMonthEnd):0;
-  const btcLine=btcCZK>0&&moveLine("btcmtd","Bitcoin",Math.round(btcCZK-btcStart),btcStart);
+
   const total=cash+invTotalCZK+btcCZK;
   function byCat(list,type){
     const m={};list.filter(t=>t.type===type).forEach(t=>{m[t.category]=(m[t.category]||0)+t.amount;});
     return Object.keys(m).map(id=>({...catById(id,cfg),id,value:m[id]})).sort((a,b)=>b.value-a.value);
   }
-  const expCats=byCat(fil,"expense");
+
   const cfKey=year+"-"+month; // stejný tvar klíče jako ve verzi 1 (měsíc od 0)
 
   function prevMonth(){if(month===0){setMonth(11);setYear(y=>y-1);}else setMonth(m=>m-1);setSelCat(null);}
@@ -1330,74 +1315,62 @@ function App(){
   }
 
   // ── Obrazovky ──
-  // Domů: jak na tom jsem teď – majetek, tento měsíc a pravidelné platby (rozbalovací). Nic se tu neproklikává.
+  // Domů: majetek, tento měsíc a posledních 6 měsíců. Výdaje a Příjmy vedou do Analýzy.
   function renderHome(){
     const curMk=ym(now.getFullYear(),now.getMonth());
-    const cur=data.transactions.filter(t=>inMonth(t,curMk));
-    const cInc=sumOf(cur,"income"),cExp=sumOf(cur,"expense");
-    const pl=invTotalCZK-invCostCZK;
-    const rules=[...data.recurring].sort((a,b)=>a.day-b.day);
-    const plain=(key,icon,color,ttl,sub,amt,cls)=>e("div",{key,className:"row"},
-      e("span",{className:"cic",style:{"--c":color,width:38,height:38}},e(Icon,{n:icon,size:21})),
-      e("div",{className:"main"},e("div",{className:"ttl"},ttl),sub&&e("div",{className:"sub"},sub)),
-      e("div",{className:"amt num "+(cls||"")},amt));
+    const inM=k=>data.transactions.filter(t=>inMonth(t,k));
+    const cur=inM(curMk);
+    const goAna=type=>{setMonth(now.getMonth());setYear(now.getFullYear());setSelCat(null);setAnaType(type);setTab("analysis");};
+    const rows=[5,4,3,2,1,0].map(i=>{const k=addMonths(curMk,-i),l=inM(k);return {label:MONTHS_SHORT[Number(k.slice(5))-1],inc:sumOf(l,"income"),exp:sumOf(l,"expense")};});
+    const dot=(c,l)=>e("span",null,e("span",{style:{display:"inline-block",width:9,height:9,borderRadius:2,background:c,marginRight:5}}),l);
     return [
       e("div",{key:"hero",className:"hero"},
-        e("span",{className:"lbl"},"Čistý majetek celkem"),
-        e("span",{className:"big num"},bal?fmtCZK(total):"—"),
-        // Mezera místo popisku – řádky níže jsou pohyb od 1. dne měsíce.
-        (dayLine||btcLine)&&e("span",{"aria-hidden":"true",style:{height:18,marginTop:6}}),
-        dayLine,
-        btcLine),
+        e("span",{className:"lbl"},"Majetek"),
+        e("span",{className:"big num"},bal?fmtCZK(total):"—")),
       e("div",{key:"assets",className:"card flush"},
-        ...foldRows([
-          ["h_cash","wallet","#16A34A","Peníze na účtech",bal?"stav k "+parseISO(bal.date).toLocaleDateString("cs-CZ")+" + pohyby od té doby":"stav zadáš v Nastavení",bal?fmtCZK(cash):"",null],
-          ["h_inv","chart-line-up","#0284C7","Investice",invGroups.length?invGroups.length+" "+(invGroups.length===1?"titul":invGroups.length<5?"tituly":"titulů")+" · zisk "+(invTotalCZK>=invCostCZK?"+":"−")+fmtCZK(Math.abs(invTotalCZK-invCostCZK)):"zatím žádné",fmtCZK(invTotalCZK),null],
-          btcRow("h_btc"),
-        ])),
+        infoRow("cash","wallet","#16A34A","Peníze",bal?fmtCZK(cash):e("span",{className:"muted",style:{fontWeight:500}},"nezadáno")),
+        infoRow("inv","chart-line-up","#0284C7","Investice",fmtCZK(invTotalCZK)),
+        infoRow("btc","currency-btc","#F7931A","Bitcoin",btcAmt())),
       e("div",{key:"msec",className:"sec"},e("h3",null,"Tento měsíc")),
       e("div",{key:"month",className:"card flush"},
-        plain("inc","arrow-up","#16A34A","Příjmy",null,"+"+fmtCZK(cInc),"pos"),
-        plain("exp","arrow-down","#DC2626","Výdaje",null,"−"+fmtCZK(cExp),"neg")),
-      e("div",{key:"rec",className:"card flush"},
-        e("button",{className:"fold","aria-expanded":openRec,onClick:()=>setOpenRec(o=>!o)},
-          e("span",{className:"cic",style:{"--c":"#14532D",width:38,height:38}},e(Icon,{n:"arrows-clockwise",size:20})),
-          e("span",{className:"main"},"Pravidelné platby"),
-          e(Caret,{open:openRec})),
-        ...(openRec?[
-          ...rules.map(r=>{const c=catById(r.category,cfg);return e("button",{key:r.id,className:"row",style:{opacity:r.active?1:.5},onClick:()=>setSheet({k:"rule",rule:r})},
-            e(CatBadge,{cat:c,size:38}),
-            e("div",{className:"main"},e("div",{className:"ttl"},r.note||c.label),e("div",{className:"sub"},(r.active?"každý měsíc "+r.day+".":"pozastaveno")+" · "+c.label)),
-            e("div",{className:"amt num "+(r.type==="income"?"pos":"neg")},(r.type==="income"?"+":"−")+fmtCZK(r.amount)));}),
-          e("button",{key:"add",className:"add-dashed",style:{margin:"6px 0 12px"},onClick:()=>setSheet({k:"rule"})},"+ Přidat pravidelnou platbu")]:[])),
+        infoRow("inc","arrow-up","#16A34A","Příjmy","+"+fmtCZK(sumOf(cur,"income")),{cls:"pos",onClick:()=>goAna("income")}),
+        infoRow("exp","arrow-down","#DC2626","Výdaje","−"+fmtCZK(sumOf(cur,"expense")),{cls:"neg",onClick:()=>goAna("expense")})),
+      e("div",{key:"bsec",className:"sec"},e("h3",null,"Posledních 6 měsíců")),
+      e("div",{key:"bars",className:"card"},e(MonthBars,{rows}),
+        e("div",{style:{display:"flex",gap:14,fontSize:12,marginTop:6},className:"muted"},dot("var(--pos)","Příjmy"),dot("var(--neg)","Výdaje"))),
     ];
   }
 
-  // Dlaždice kategorií (Analýza): kolik jsem utratil a za co, oproti obvyklému měsíci.
+  // Dlaždice kategorií (Analýza) pro výdaje nebo příjmy, oproti obvyklému měsíci. Po klepnutí se pod dlaždicí ukážou platby.
   function renderCatTiles(){
+    const exp=anaType==="expense",cats=byCat(fil,anaType);
     // Běžný měsíc = průměr posledních 3 měsíců, ve kterých je aspoň jedna platba.
     const hist=[1,2,3].map(k=>addMonths(mk,-k)).map(k=>data.transactions.filter(t=>inMonth(t,k))).filter(l=>l.length);
-    const usual=id=>hist.length?hist.reduce((s,l)=>s+l.filter(t=>t.type==="expense"&&t.category===id).reduce((a,t)=>a+t.amount,0),0)/hist.length:null;
-    const stack=expCats.slice(0,6),rest=expCats.slice(6).reduce((s,c)=>s+c.value,0);
+    const usual=id=>hist.length?hist.reduce((s,l)=>s+l.filter(t=>t.type===anaType&&t.category===id).reduce((a,t)=>a+t.amount,0),0)/hist.length:null;
+    const stack=cats.slice(0,6),rest=cats.slice(6).reduce((s,c)=>s+c.value,0);
     function deltaText(v,u){
       if(u==null)return e("span",{className:"cd"},"nová kategorie");
       if(!u)return e("span",{className:"cd"},"obvykle nic");
       const p=(v-u)/u*100;
       if(Math.abs(p)<10)return e("span",{className:"cd"},"jako obvykle");
-      return e("span",{className:"cd "+(p>0?"neg":"pos")},(p>0?"▲ ":"▼ ")+Math.round(Math.abs(p))+" % než obvykle");
+      return e("span",{className:"cd "+((p>0)===exp?"neg":"pos")},(p>0?"▲ ":"▼ ")+Math.round(Math.abs(p))+" % než obvykle");
     }
+    const selTxs=selCat?fil.filter(t=>t.type===anaType&&t.category===selCat).sort((a,b)=>b.date.localeCompare(a.date)):[];
+    const tile=c=>e("button",{key:c.id,className:"ctile"+(selCat===c.id?" on":""),"aria-expanded":selCat===c.id,onClick:()=>setSelCat(selCat===c.id?null:c.id)},
+      e("span",{className:"ch"},e(CatBadge,{cat:c,size:32}),e("span",{className:"cl"},c.label)),
+      e("span",{className:"cv num"},fmtCZK(c.value)),
+      deltaText(c.value,usual(c.id)));
     return [
-      // Velké číslo: bilance měsíce (příjmy − výdaje), zeleně v plusu, červeně v minusu.
-      e("div",{key:"head",className:"sum-head"},
-        e("div",{style:{minWidth:0}},e("div",{className:"lbl2"},"Bilance za "+MONTHS[month].toLowerCase()),e("div",{className:"big2 num "+(cf>=0?"pos":"neg")},fmtSigned(cf)))),
-      expCats.length>0&&e("div",{key:"stack",className:"stack",role:"img","aria-label":"Podíl kategorií na výdajích"},
+      e(Seg,{key:"seg",cls:"exp",value:anaType,onChange:v=>{setAnaType(v);setSelCat(null);},options:[{v:"expense",l:"Výdaje",c:"e"},{v:"income",l:"Příjmy",c:"i"}]}),
+      cats.length>0&&e("div",{key:"stack",className:"stack",role:"img","aria-label":"Podíl kategorií"},
         ...stack.map(c=>e("i",{key:c.id,style:{flex:c.value,background:c.color}})),rest>0&&e("i",{key:"rest",style:{flex:rest,background:"var(--line)"}})),
-      expCats.length===0?e("div",{key:"empty",className:"card"},e("div",{className:"empty"},"Tento měsíc zatím žádné výdaje.",e("button",{className:"btn small",onClick:()=>setSheet({k:"tx"})},"Přidat výdaj"))):
+      cats.length===0?e("div",{key:"empty",className:"card"},e("div",{className:"empty"},exp?"Tento měsíc zatím žádné výdaje.":"Tento měsíc zatím žádné příjmy.")):
       e("div",{key:"tiles",className:"ctiles"},
-        ...expCats.map(c=>e("div",{key:c.id,className:"ctile"},
-          e("span",{className:"ch"},e(CatBadge,{cat:c,size:32}),e("span",{className:"cl"},c.label)),
-          e("span",{className:"cv num"},fmtCZK(c.value)),
-          deltaText(c.value,usual(c.id))))),
+        // Seznam plateb se vloží pod řadu, ve které je otevřená dlaždice.
+        ...cats.flatMap((c,i)=>{
+          const rowEnd=i%2===1||i===cats.length-1,row=rowEnd?cats.slice(i-i%2,i+1):[];
+          return [tile(c),row.some(x=>x.id===selCat)&&e("div",{key:"list",className:"card flush",style:{gridColumn:"1 / -1",minWidth:0}},...selTxs.map(TxRow))].filter(Boolean);
+        })),
     ].filter(Boolean);
   }
 
@@ -1432,70 +1405,25 @@ function App(){
   }
 
   function renderAnalysis(){
-    const items=byCat(fil,anaType);
-    const tot=anaType==="expense"?totExp:totInc;
-    const prev=byCat(data.transactions.filter(t=>inMonth(t,prevMk)),anaType);
-    const rows=[];for(let i=5;i>=0;i--){const k=addMonths(mk,-i);const l=data.transactions.filter(t=>inMonth(t,k));rows.push({label:MONTHS_SHORT[Number(k.slice(5))-1],inc:sumOf(l,"income"),exp:sumOf(l,"expense")});}
-    const selTxs=selCat?fil.filter(t=>t.type===anaType&&t.category===selCat).sort((a,b)=>b.date.localeCompare(a.date)):[];
-    const F=data.fixedExpenses;
-    const planSum=[...F.necessary,...F.investment,...F.unnecessary].reduce((s,r)=>s+parseAmt(r.amount),0);
+    const mv=monthMove();
+    const moveRow=(key,icon,color,ttl,x)=>infoRow(key,icon,color,ttl,(x.chg>=0?"+":"−")+fmtCZK(Math.abs(x.chg)),{cls:x.chg>=0?"pos":"neg",small:x.base?e("small",{className:x.chg>=0?"pos":"neg"},pctTxt(x.chg,x.base)):null});
     return [
+      // Velké číslo: bilance měsíce (příjmy − výdaje), zeleně v plusu, červeně v minusu.
+      e("div",{key:"head",className:"sum-head"},
+        e("div",{style:{minWidth:0}},e("div",{className:"lbl2"},"Bilance za "+MONTHS[month].toLowerCase()),e("div",{className:"big2 num "+(cf>=0?"pos":"neg")},fmtSigned(cf)))),
       ...renderCatTiles(),
-      e("div",{key:"dsec",className:"sec"},e("h3",null,"Podrobně")),
-      e(Seg,{key:"seg",cls:"exp",value:anaType,onChange:v=>{setAnaType(v);setSelCat(null);},options:[{v:"expense",l:"Výdaje",c:"e"},{v:"income",l:"Příjmy",c:"i"}]}),
-      e("div",{key:"donut",className:"card"},
-        items.length===0?e("div",{className:"empty"},anaType==="expense"?"Tento měsíc žádné výdaje.":"Tento měsíc žádné příjmy."):
-        e(React.Fragment,null,
-          ...items.map((c,i)=>{
-            const p=prev.find(x=>x.id===c.id),pv=p?p.value:0,delta=pv?(c.value-pv)/pv*100:null;
-            const good=anaType==="expense"?delta<=0:delta>=0;
-            return e("div",{key:c.id},
-              e("button",{className:"row",style:{opacity:selCat&&selCat!==c.id?.45:1,borderTop:i?"1px solid var(--line)":"none"},onClick:()=>setSelCat(selCat===c.id?null:c.id)},
-                e(CatBadge,{cat:c,size:38}),
-                e("div",{className:"main"},e("div",{className:"ttl",style:{fontSize:14}},c.label),
-                  e("div",{className:"sub"},Math.round(c.value/tot*100)+" %",delta!=null&&Math.abs(delta)>=1&&e("span",{className:"delta "+(good?"pos":"neg")}," · "+(delta>0?"▲ ":"▼ ")+Math.abs(Math.round(delta))+" % než minule"),
-                    delta==null&&" · minule nic")),
-                e("div",{className:"amt num"},fmtCZK(c.value))),
-              selCat===c.id&&e("div",{style:{background:"var(--bg)",borderRadius:12,padding:"0 12px",marginBottom:8}},...selTxs.map(TxRow)));
-          }))),
-      anaType==="income"&&totInc>0&&e("div",{key:"reg",className:"card"},
-        e("div",{style:{display:"flex",justifyContent:"space-between",fontSize:14,fontWeight:600,marginBottom:8}},e("span",null,"Pravidelné"),e("span",null,"Nepravidelné")),
-        e("div",{style:{display:"flex",height:10,borderRadius:5,overflow:"hidden",background:"var(--card2)"}},
-          e("i",{style:{width:regInc/totInc*100+"%",background:"var(--pos)"}}),e("i",{style:{flex:1,background:"var(--gold-hi)"}})),
-        e("div",{className:"num",style:{display:"flex",justifyContent:"space-between",fontSize:14,marginTop:6}},
-          e("b",{className:"pos"},fmtCZK(regInc)),e("b",{style:{color:"var(--gold)"}},fmtCZK(totInc-regInc)))),
-      e("div",{key:"bsec",className:"sec"},e("h3",null,"Posledních 6 měsíců")),
-      e("div",{key:"bars",className:"card"},e(MonthBars,{rows}),
-        e("div",{style:{display:"flex",gap:14,fontSize:12,marginTop:6},className:"muted"},
-          e("span",null,e("span",{style:{display:"inline-block",width:9,height:9,borderRadius:2,background:"var(--pos)",marginRight:5}}),"Příjmy"),
-          e("span",null,e("span",{style:{display:"inline-block",width:9,height:9,borderRadius:2,background:"var(--neg)",marginRight:5}}),"Výdaje"))),
+      (mv.inv||mv.btc)&&e("div",{key:"mvsec",className:"sec"},e("h3",null,"Změna hodnoty za "+MONTHS[month].toLowerCase())),
+      (mv.inv||mv.btc)&&e("div",{key:"mv",className:"card flush"},
+        mv.inv&&moveRow("inv","chart-line-up","#0284C7","Investice",mv.inv),
+        mv.btc&&moveRow("btc","currency-btc","#F7931A","Bitcoin",mv.btc)),
       e("div",{key:"nsec",className:"sec"},e("h3",null,"Poznámka k měsíci")),
       e("div",{key:"note",className:"card"},e("textarea",{id:"month-note",className:"inp note",value:data.cashflowNotes[cfKey]||"",
         onChange:ev=>{const v=ev.target.value;upd(d=>({...d,cashflowNotes:{...d.cashflowNotes,[cfKey]:v}}));}})),
-      e("div",{key:"psec",className:"sec"},e("h3",null,"Plán měsíčních výdajů"),e("button",{onClick:()=>setShowPlan(s=>!s)},showPlan?"Skrýt":"Zobrazit")),
-      e("div",{key:"plan",className:"card"},
-        !showPlan?e("button",{style:{display:"flex",justifyContent:"space-between",width:"100%",fontSize:15},onClick:()=>setShowPlan(true)},e("span",{className:"muted"},"Nutné, investiční a zbytné"),e("b",{className:"num"},fmtCZK(planSum))):
-        e(React.Fragment,null,
-          e(FixedGroup,{title:"Nutné výdaje",color:"#7C3AED",type:"necessary",rows:F.necessary,onAdd:addFixed,onCommit:commitFixed,onRemove:removeFixed}),
-          e(FixedGroup,{title:"Investiční výdaje",color:"#0284C7",type:"investment",rows:F.investment,onAdd:addFixed,onCommit:commitFixed,onRemove:removeFixed}),
-          e(FixedGroup,{title:"Zbytné výdaje",color:"#D6115F",type:"unnecessary",rows:F.unnecessary,onAdd:addFixed,onCommit:commitFixed,onRemove:removeFixed}),
-          e("div",{style:{display:"flex",justifyContent:"space-between",borderTop:"1px solid var(--line)",paddingTop:10,fontWeight:700}},e("span",null,"Celkem"),e("span",{className:"num"},fmtCZK(planSum))))),
     ].filter(Boolean);
   }
 
+  // Majetek: jen přehled, nic se nerozklikává. Jednotlivé nákupy se upravují v Nastavení → Úprava investic.
   function renderAssets(){
-    const pl=invTotalCZK-invCostCZK;
-    const pct=(v,c)=>(v>=c?"+":"−")+Math.abs((v-c)/c*100).toFixed(1).replace(".",",")+" %";
-    const qtyTxt=q=>(Math.round(q*100)/100).toLocaleString("cs-CZ")+" ks";
-    // Drobně: kolik je to v € a v $ (sečteno přes všechny tituly).
-    const fTot=["EUR","USD"].map(c=>({c,v:invGroups.filter(g=>g.fcur===c).reduce((s,g)=>s+g.fval,0)})).filter(x=>x.v);
-    const itemRow=i=>{
-      const czk=Math.round(invCZK(i)),cost=invCostK(i);
-      return e("button",{key:i.id,className:"row",style:{padding:"8px 0 8px 54px"},onClick:()=>setSheet({k:"inv",inv:i})},
-        e("div",{className:"main"},e("div",{className:"ttl",style:{fontSize:14}},i.src==="xtb"?"Z výpisu XTB":"Nákup "+parseISO(i.date).toLocaleDateString("cs-CZ")),
-          e("div",{className:"sub"},i.src==="xtb"?qtyTxt(Number(i.qty)||1):fmtCZK(cost),i.txId&&e(React.Fragment,null," · ",e(Icon,{n:"receipt",size:13})))),
-        e("div",{className:"amt num",style:{fontSize:14}},fmtCZK(czk),cost?e("small",{className:czk>=cost?"pos":"neg"},pct(czk,cost)):null));
-    };
     return [
       pendingInv.length>0&&e("div",{key:"asksec",className:"sec"},e("h3",null,"Zařadit do Majetku?")),
       pendingInv.length>0&&e("div",{key:"ask",className:"card flush"},...pendingInv.map(t=>{
@@ -1516,34 +1444,49 @@ function App(){
         e("b",null,"Zadej, kolik máš teď peněz"),
         e("span",{className:"muted",style:{fontSize:14,lineHeight:1.5}},"Aplikace zatím nezná stav tvých účtů. Zadej ho jednou a od té doby se bude hotovost počítat sama z toho, co zapíšeš."),
         e("button",{className:"btn",onClick:()=>setSheet({k:"bal"})},"Zadat stav peněz")),
-      // Peníze, investice a Bitcoin: podřádek se ukáže až po klepnutí (stejně jako v Portfoliu).
-      e("div",{key:"cash",className:"card flush"},...foldRows([
-        ["_cash","wallet","#16A34A","Peníze na účtech",bal?"stav k "+parseISO(bal.date).toLocaleDateString("cs-CZ")+" + pohyby od té doby":"stav zadáš v Nastavení",fmtCZK(cash),null],
-        data.investments.length>0&&["_inv","coins","#0284C7","Investice",fTot.length?fTot.map(x=>fmtMoney(x.v,x.c)).join(" · "):"nákup "+fmtCZK(invCostCZK),fmtCZK(invTotalCZK),
-          invCostCZK?e("small",{className:pl>=0?"pos":"neg"},(pl>=0?"+":"−")+fmtCZK(Math.abs(pl))+" ("+pct(invTotalCZK,invCostCZK)+")"):null],
-        btcRow("_btc",true),
-      ])),
-      e("div",{key:"isec",className:"sec"},e("h3",null,"Portfolio"),e("button",{onClick:()=>setSheet({k:"inv"})},"+ Přidat")),
+      e("div",{key:"cash",className:"card flush"},
+        infoRow("cash","wallet","#16A34A","Peníze",fmtCZK(cash)),
+        data.investments.length>0&&infoRow("inv","coins","#0284C7","Investice",fmtCZK(invTotalCZK),{small:gain(invTotalCZK-invCostCZK,invCostCZK)}),
+        infoRow("btc","currency-btc","#F7931A","Bitcoin",btcAmt(),{small:btcCZK?gain(btcCZK-btcCost,btcCost):null})),
+      e("div",{key:"isec",className:"sec"},e("h3",null,"Portfolio")),
       e("div",{key:"inv",className:"card flush"},
-        invGroups.length===0?e("div",{className:"empty"},"Zatím žádné investice. Přidej je tlačítkem + nebo zapiš výdaj v kategorii Investice."):
-        // Řádek titulu: jen název, Kč a %. Po klepnutí se rozbalí kusy, € / $ a jednotlivé nákupy.
-        invGroups.flatMap(g=>{
-          const open=openGrp===g.key;
-          const det=g.fcur?[g.noQty?null:qtyTxt(g.qty),fmtMoney(g.fval,g.fcur)].filter(Boolean).join(" · "):null;
-          return [e("button",{key:g.key,className:"row","aria-expanded":open,onClick:()=>setOpenGrp(open?null:g.key)},
-            e("span",{className:"cic",style:{"--c":"#0284C7",width:42,height:42}},e(Icon,{n:INV_ICON[g.type]||"chart-line-up",size:22})),
-            e("div",{className:"main"},e("div",{className:"ttl"},g.name)),
-            e("div",{className:"amt num"},fmtCZK(Math.round(g.czk)),
-              g.unknown?e("small",null,g.noTitle?"chybí cena":g.items.every(i=>i.market==="none")?"bez ceny":"čeká na cenu"):g.cost?e("small",{className:g.czk>=g.cost?"pos":"neg"},pct(g.czk,g.cost)):null)),
-            ...(open?[det&&e("div",{key:g.key+"-d",className:"muted num",style:{fontSize:13,padding:"0 0 8px 54px"}},det),...g.items.map(itemRow)].filter(Boolean):[])];
-        })),
-      e("div",{key:"hsec",className:"sec"},e("h3",null,"Ostatní")),
-      e("div",{key:"house",className:"card"},
-        e("button",{className:"linkrow",onClick:()=>setTab("house")},
-          e("span",{className:"cic",style:{"--c":"#C98500",width:38,height:38}},e(Icon,{n:"island",size:20})),
-          e("div",{className:"main"},"Domek v Chorvatsku"),
-          e(Icon,{n:"caret-right",size:18}))),
-    ];
+        invGroups.length===0?e("div",{className:"empty"},"Zatím žádné investice. Zapiš výdaj v kategorii Investice a zařaď ho sem."):
+        invGroups.map(g=>infoRow(g.key,INV_ICON[g.type]||"chart-line-up","#0284C7",g.name,fmtCZK(Math.round(g.czk)),{small:groupNote(g)}))),
+    ].filter(Boolean);
+  }
+  function groupNote(g){
+    if(g.unknown)return e("small",null,g.noTitle?"chybí cena":g.items.every(i=>i.market==="none")?"bez ceny":"čeká na cenu");
+    return g.cost?e("small",{className:g.czk>=g.cost?"pos":"neg"},pctTxt(g.czk-g.cost,g.cost)):null;
+  }
+
+  // ── Nastavení → Nezařazené ──
+  // Úprava investic: tituly s kusy a částkou v € / $ a jednotlivé nákupy, které jde opravit nebo smazat.
+  function renderInvEdit(){
+    const qtyTxt=q=>(Math.round(q*100)/100).toLocaleString("cs-CZ")+" ks";
+    const itemRow=i=>{
+      const czk=Math.round(invCZK(i)),cost=invCostK(i);
+      return e("button",{key:i.id,className:"row",onClick:()=>setSheet({k:"inv",inv:i})},
+        e("div",{className:"main"},e("div",{className:"ttl",style:{fontSize:14}},i.src==="xtb"?"Z výpisu XTB":"Nákup "+parseISO(i.date).toLocaleDateString("cs-CZ")),
+          e("div",{className:"sub num"},i.src==="xtb"?qtyTxt(Number(i.qty)||1):fmtCZK(cost))),
+        e("div",{className:"amt num",style:{fontSize:14}},fmtCZK(czk),cost?e("small",{className:czk>=cost?"pos":"neg"},pctTxt(czk-cost,cost)):null),
+        e(Icon,{n:"caret-right",size:16}));
+    };
+    if(!invGroups.length)return [e("div",{key:"empty",className:"card"},e("div",{className:"empty"},"Zatím žádné investice."))];
+    return invGroups.flatMap(g=>{
+      const det=g.fcur?[g.noQty?null:qtyTxt(g.qty),fmtMoney(g.fval,g.fcur)].filter(Boolean).join(" · "):"";
+      return [e("div",{key:g.key+"-h",className:"sec"},e("h3",null,g.name),e("span",{className:"muted num",style:{fontSize:13}},det)),
+        e("div",{key:g.key,className:"card flush"},...g.items.map(itemRow))];
+    });
+  }
+  function renderPlan(){
+    const F=data.fixedExpenses;
+    const planSum=[...F.necessary,...F.investment,...F.unnecessary].reduce((s,r)=>s+parseAmt(r.amount),0);
+    const h={onAdd:addFixed,onCommit:commitFixed,onRemove:removeFixed};
+    return [e("div",{key:"plan",className:"card"},
+      e(FixedGroup,{title:"Nutné výdaje",color:"#7C3AED",type:"necessary",rows:F.necessary,...h}),
+      e(FixedGroup,{title:"Investiční výdaje",color:"#C2410C",type:"investment",rows:F.investment,...h}),
+      e(FixedGroup,{title:"Zbytné výdaje",color:"#D6115F",type:"unnecessary",rows:F.unnecessary,...h}),
+      e("div",{style:{display:"flex",justifyContent:"space-between",borderTop:"1px solid var(--line)",paddingTop:10,fontWeight:700}},e("span",null,"Celkem"),e("span",{className:"num"},fmtCZK(planSum))))];
   }
 
   function renderHouse(){
@@ -1555,7 +1498,7 @@ function App(){
       e("div",{key:"sum",className:"card flush"},
         e("div",{className:"row"},
           e("span",{className:"cic",style:{"--c":"#C98500",width:38,height:38}},e(Icon,{n:"island",size:21})),
-          e("div",{className:"main"},e("div",{className:"ttl"},"Celkem zaplaceno"),e("div",{className:"sub"},"Chorvatsko · mimo čistý majetek")),
+          e("div",{className:"main"},e("div",{className:"ttl"},"Celkem zaplaceno"),e("div",{className:"sub"},"Chorvatsko · nepočítá se do majetku")),
           e("div",{className:"amt num"},fmtCZK(sumCZK),e("small",null,fmtMoney(sumEUR,"EUR"))))),
       e("div",{key:"hsec",className:"sec"},e("h3",null,"Položky"),e("button",{onClick:()=>setSheet({k:"house"})},"+ Přidat")),
       e("div",{key:"rows",className:"card flush"},
@@ -1592,6 +1535,10 @@ function App(){
     return [
       e("div",{key:"s0",className:"sec"},e("h3",null,"Návod")),
       e(HelpList,{key:"help"}),
+      e("div",{key:"s0b",className:"sec"},e("h3",null,"Nezařazené")),
+      e("div",{key:"misc",className:"card flush"},...[
+        ["recurring","arrows-clockwise"],["plan","file-text"],["invedit","chart-line-up"],["house","island"]].map(([id,ic])=>
+        e("button",{key:id,className:"setrow",onClick:()=>setTab(id)},e(Icon,{n:ic,size:22}),e("span",{className:"main"},TITLES[id]),e(Icon,{n:"caret-right",size:16})))),
       e("div",{key:"s1",className:"sec"},e("h3",null,"Vzhled")),
       e(Seg,{key:"theme",value:th,onChange:v=>setSettings({theme:v}),options:[{v:"auto",l:"Podle iPhonu"},{v:"light",l:"Světlý"},{v:"dark",l:"Tmavý"}]}),
       e("div",{key:"s2",className:"sec"},e("h3",null,"Kategorie výdajů"),e("button",{onClick:()=>setSheet({k:"cat",isNew:true,newType:"expense"})},"+ Nová")),
@@ -1632,11 +1579,11 @@ function App(){
     {id:"analysis",icon:"chart-pie-slice",label:"Analýza"},
     {id:"assets",icon:"wallet",label:"Majetek"},
   ];
-  const TITLES={home:"Přehled",assets:"Majetek",house:"Domek",settings:"Nastavení",recurring:"Pravidelné platby"};
-  const BACK={recurring:"home",settings:"tx",house:"assets"};
+  const TITLES={home:"Přehled",assets:"Majetek",settings:"Nastavení",recurring:"Pravidelné platby",plan:"Plán měsíčních výdajů",invedit:"Úprava investic",house:"Domek v Chorvatsku"};
+  const BACK={settings:"tx",recurring:"settings",plan:"settings",invedit:"settings",house:"settings"};
   const monthTabs=tab==="tx"||tab==="analysis";
-  const navTab=BACK[tab]?(tab==="house"?"assets":null):tab;
-  const body=tab==="home"?renderHome():tab==="tx"?renderTx():tab==="analysis"?renderAnalysis():tab==="assets"?renderAssets():tab==="house"?renderHouse():tab==="recurring"?renderRecurring():renderSettings();
+  const navTab=BACK[tab]?null:tab;
+  const body={home:renderHome,tx:renderTx,analysis:renderAnalysis,assets:renderAssets,settings:renderSettings,recurring:renderRecurring,plan:renderPlan,invedit:renderInvEdit,house:renderHouse}[tab]();
   function goTab(id){if(id==="tx"&&tab!=="tx")setCatFilter(null);setTab(id);}
 
   return e(React.Fragment,null,
