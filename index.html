@@ -1325,7 +1325,7 @@ function App(){
     const dot=(c,l)=>e("span",null,e("span",{style:{display:"inline-block",width:9,height:9,borderRadius:2,background:c,marginRight:5}}),l);
     return [
       e("div",{key:"hero",className:"hero"},
-        e("span",{className:"lbl"},"Majetek"),
+        e("span",{style:{fontSize:15,fontWeight:600}},"Majetek"),
         e("span",{className:"big num"},bal?fmtCZK(total):"—")),
       e("div",{key:"assets",className:"card flush"},
         infoRow("cash","wallet","#16A34A","Peníze",bal?fmtCZK(cash):e("span",{className:"muted",style:{fontWeight:500}},"nezadáno")),
