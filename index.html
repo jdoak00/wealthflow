@@ -861,6 +861,57 @@ function RuleSheet({rule,data,onSave,onDelete,onClose}){
   );
 }
 
+// ── Návod v Nastavení ───────────────────────────────────────────────────────
+// Při změně výpočtů upravit i tento text. Položka = [tučně, vysvětlení].
+const HELP=[
+  {id:"home",icon:"house-simple",title:"Domů: co znamenají čísla",rows:[
+    ["Čistý majetek celkem","Peníze na účtech + Investice + Bitcoin. Domek se nepočítá."],
+    ["Investice ▲ ▼ v zeleném rámečku","O kolik se hodnota změnila od konce minulého měsíce. Každého 1. začíná od nuly. Nákup z tohoto měsíce se počítá až ode dne nákupu, vklad tedy není zisk."],
+    ["Bitcoin ▲ ▼ v zeleném rámečku","Totéž pro Bitcoin, počítáno s počtem satoshi, který máš teď."],
+    ["Procenta","+2 % znamená, že hodnota je o 2 % vyšší než na konci minulého měsíce."],
+    ["Po rozkliknutí řádku","Peníze: ke kterému dni je zadaný stav. Investice: počet titulů a celkový zisk. Bitcoin: satoshi, hodnota v $ a vložená částka."],
+  ]},
+  {id:"assets",icon:"wallet",title:"Majetek a Portfolio: plus a minus",rows:[
+    ["Rozdíl proti Domů","Domů ukazuje pohyb od začátku měsíce, Majetek celkový zisk od nákupu. Jedno může být v minusu a druhé v plusu."],
+    ["+ nebo − částka","Dnešní hodnota minus to, kolik jsi zaplatil."],
+    ["Procenta","Zisk ÷ zaplaceno. Zaplatil jsi 10 000 Kč a dnes to má hodnotu 11 600 Kč = +16 %."],
+    ["Po rozkliknutí titulu","Počet kusů, hodnota v € nebo $ a jednotlivé nákupy. Každý nákup má vlastní procenta."],
+    ["Z výpisu XTB","Pozice převzaté z výpisu s přesným počtem kusů."],
+    ["Nákup s datem","Platba v Kč. Kusy se dopočítávají z ceny a kurzu toho dne, je to odhad."],
+  ]},
+  {id:"buy",icon:"chart-line-up",title:"Jak zapsat nákup investice",rows:[
+    ["1. Platby","Nový výdaj, kategorie Investice, do „Za co?“ název titulu."],
+    ["2. Majetek","Zeptá se, jestli platbu zařadit. Ano ji přičte k titulu nebo založí nový, Ne ji nechá jen v Platbách."],
+    ["Titul tu ještě není","Cena se nestahuje. Nahlas název Claudovi, doplní ho do programu."],
+  ]},
+  {id:"btc",icon:"currency-btc",title:"Jak zapsat Bitcoin",rows:[
+    ["1. Peníze poslané na burzu","Nový výdaj, kategorie Investice, do „Za co?“ napiš Bitcoin. Částka se sama přičte k „Celkem vloženo“."],
+    ["2. Počet satoshi","Jednou za měsíc ho přepiš v Nastavení → Bitcoin. Zadává se celkový počet, který máš, ne přírůstek. „Celkem vloženo“ neměň."],
+    ["Zisk","Hodnota dnes minus celkem vloženo. Než satoshi přepíšeš, vypadá zisk nižší, než opravdu je."],
+  ]},
+  {id:"cash",icon:"money",title:"Když nesedí peníze na účtech",rows:[
+    ["1. Zapiš chybějící platby","Nejdřív všechny, které v aplikaci ještě nemáš."],
+    ["2. Zadej skutečný stav","Nastavení → Aktuální stav peněz. Sečti účty a hotovost, bez investic a Bitcoinu. Datum nech dnešní."],
+    ["Co se změní","Jen Peníze na účtech a Čistý majetek. Platby, Analýza, Investice i Bitcoin zůstanou. Rozdíl se nezapíše jako výdaj ani příjem."],
+    ["Pozor na starší datum","Platba zapsaná později, ale se starším datem, se od peněz už neodečte. Do výdajů měsíce se započítá."],
+    ["Proč to nesedí","Nezapsaná platba nebo výběr, poplatek banky, jiná výše pravidelné platby, platba zapsaná dvakrát."],
+  ]},
+  {id:"prices",icon:"arrows-clockwise",title:"Kdy se mění ceny a kurzy",rows:[
+    ["Stahování","Při otevření aplikace, nejvýš jednou za 3 hodiny. Bez internetu platí poslední stažené."],
+    ["Kurz","Vše se počítá v Kč, výsledek proto ovlivní i kurz eura a dolaru. Poslední kurzy jsou v Nastavení → Kurzy."],
+  ]},
+];
+function HelpList(){
+  const [open,setOpen]=useState(null);
+  return e("div",{className:"card flush"},...HELP.flatMap((h,i)=>{
+    const on=open===h.id;
+    return [e("button",{key:h.id,className:"fold","aria-expanded":on,style:i?{borderTop:"1px solid var(--line)"}:null,onClick:()=>setOpen(on?null:h.id)},
+        e(Icon,{n:h.icon,size:22}),e("span",{className:"main"},h.title),e(Caret,{open:on})),
+      on&&e("div",{key:h.id+"-t",style:{display:"flex",flexDirection:"column",gap:10,padding:"0 0 14px 30px",fontSize:14,lineHeight:1.5}},
+        ...h.rows.map(([b,t])=>e("div",{key:b},e("b",{style:{display:"block"}},b),e("span",{className:"muted"},t))))];
+  }).filter(Boolean));
+}
+
 // ── Úprava kategorie ────────────────────────────────────────────────────────
 function CatSheet({cat,isNew,newType,onSave,onReset,onClose}){
   const builtin=!isNew&&BUILTIN_CATS.find(c=>c.id===cat.id);
@@ -1539,6 +1590,8 @@ function App(){
       e(CatBadge,{cat:c,size:34}),e("span",{className:"main"},c.label),c.hidden&&e("span",{className:"badge"},"skrytá"),e(Icon,{n:"caret-right",size:16})));
     const hasBackup=!IS_DEMO&&!!lsGet(BACKUP_KEY);
     return [
+      e("div",{key:"s0",className:"sec"},e("h3",null,"Návod")),
+      e(HelpList,{key:"help"}),
       e("div",{key:"s1",className:"sec"},e("h3",null,"Vzhled")),
       e(Seg,{key:"theme",value:th,onChange:v=>setSettings({theme:v}),options:[{v:"auto",l:"Podle iPhonu"},{v:"light",l:"Světlý"},{v:"dark",l:"Tmavý"}]}),
       e("div",{key:"s2",className:"sec"},e("h3",null,"Kategorie výdajů"),e("button",{onClick:()=>setSheet({k:"cat",isNew:true,newType:"expense"})},"+ Nová")),
