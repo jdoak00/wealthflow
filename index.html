@@ -90,9 +90,10 @@
     :root[data-theme="dark"] .qa .qi{color:var(--gold-hi);}
     @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .qa .qi{color:var(--gold-hi);}}
 
-    .cic{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex-shrink:0;color:var(--c);background:color-mix(in srgb,var(--c) 20%,transparent);}
-    :root[data-theme="dark"] .cic{color:color-mix(in srgb,var(--c) 60%,#fff);background:color-mix(in srgb,var(--c) 26%,transparent);}
-    @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cic{color:color-mix(in srgb,var(--c) 60%,#fff);background:color-mix(in srgb,var(--c) 26%,transparent);}}
+    .cic{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex-shrink:0;color:#fff;background:var(--c);}
+    .cic svg:not([fill="none"]){stroke:currentColor;stroke-width:6px;}
+    .cic path[opacity]{opacity:.32;}
+
 
     .row{display:flex;align-items:center;gap:12px;padding:10px 0;width:100%;text-align:left;}
     .row+.row{border-top:1px solid var(--line);}
@@ -186,11 +187,12 @@
     .swatches{display:flex;flex-wrap:wrap;gap:8px;}
     .swatch{width:34px;height:34px;border-radius:50%;background:var(--c);border:3px solid transparent;}
     .swatch.on{border-color:var(--fg);}
-    .spectrum{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;}
-    .spectrum .swatch{width:100%;height:auto;aspect-ratio:1;border-radius:10px;}
+    .spectrum{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;}
+    .spectrum .swatch{width:100%;height:auto;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);}
+    .spectrum .swatch.on{border-color:var(--bg);box-shadow:0 0 0 3px var(--fg);}
     .icongrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
     .iconopt{aspect-ratio:1;max-width:100%;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1.5px solid transparent;color:var(--muted);}
-    .iconopt.on{border-color:var(--c);color:var(--c);background:var(--card);}
+    .iconopt.on{color:#fff;background:var(--c);}
     .note{width:100%;min-height:76px;resize:none;line-height:1.5;}
     .confirm{background:color-mix(in srgb,var(--neg) 10%,var(--card));border:1px solid color-mix(in srgb,var(--neg) 35%,var(--line));border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:14px;}
     .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 150px);background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;z-index:60;}
@@ -439,33 +441,47 @@ function lsSet(k,v){try{localStorage.setItem(k,v);}catch{memStore[k]=v;}}
 // ── Kategorie ───────────────────────────────────────────────────────────────
 // ID kategorií jsou stejná jako ve verzi 1, mění se jen název, barva a ikona.
 const BUILTIN_CATS=[
-  {id:"housing",type:"expense",label:"Bydlení a energie",icon:"house-line",color:"#6D28D9"},
-  {id:"food",type:"expense",label:"Potraviny",icon:"bowl-food",color:"#F97316"},
-  {id:"snacks",type:"expense",label:"Restaurace a kavárny",icon:"wine",color:"#B91C1C"},
-  {id:"shopping",type:"expense",label:"Nákupy",icon:"shopping-bag",color:"#E0B000"},
-  {id:"entertainment",type:"expense",label:"Zábava a volný čas",icon:"confetti",color:"#E11D8F"},
-  {id:"media",type:"expense",label:"Předplatné",icon:"television",color:"#A855F7"},
-  {id:"investments",type:"expense",label:"Investice",icon:"chart-line-up",color:"#C2410C"},
-  {id:"car",type:"expense",label:"Auto",icon:"car",color:"#7C2D12"},
-  {id:"transport",type:"expense",label:"Doprava",icon:"bus",color:"#F59E0B"},
-  {id:"beauty",type:"expense",label:"Péče a krása",icon:"scissors",color:"#FB7185"},
-  {id:"health",type:"expense",label:"Zdraví",icon:"pill",color:"#EF4444"},
-  {id:"doubek",type:"both",label:"Doubek j.d.o.o.",icon:"doubek",color:"#A16207"},
-  {id:"salary",type:"income",label:"Mzda",icon:"money",color:"#16A34A"},
-  {id:"invoice",type:"income",label:"Faktury",icon:"file-text",color:"#0891B2"},
-  {id:"inv_income",type:"income",label:"Výnosy z investic",icon:"piggy-bank",color:"#2563EB"},
-  {id:"other_inc",type:"income",label:"Jiné",icon:"dots-three-outline",color:"#0F766E"},
+  {id:"housing",type:"expense",label:"Bydlení a energie",icon:"house-line",color:"#6111b0"},
+  {id:"food",type:"expense",label:"Potraviny",icon:"bowl-food",color:"#e96025"},
+  {id:"snacks",type:"expense",label:"Restaurace a kavárny",icon:"wine",color:"#790c6e"},
+  {id:"shopping",type:"expense",label:"Nákupy",icon:"shopping-bag",color:"#b08111"},
+  {id:"entertainment",type:"expense",label:"Zábava a volný čas",icon:"confetti",color:"#b21f77"},
+  {id:"media",type:"expense",label:"Předplatné",icon:"television",color:"#a25dd0"},
+  {id:"investments",type:"expense",label:"Investice",icon:"chart-line-up",color:"#792d0c"},
+  {id:"car",type:"expense",label:"Auto",icon:"car",color:"#3b3f46"},
+  {id:"transport",type:"expense",label:"Doprava",icon:"bus",color:"#a2462f"},
+  {id:"beauty",type:"expense",label:"Péče a krása",icon:"scissors",color:"#d05da2"},
+  {id:"health",type:"expense",label:"Zdraví",icon:"pill",color:"#d62828"},
+  {id:"doubek",type:"both",label:"Doubek j.d.o.o.",icon:"doubek",color:"#79630c"},
+  {id:"salary",type:"income",label:"Mzda",icon:"money",color:"#10a210"},
+  {id:"invoice",type:"income",label:"Faktury",icon:"file-text",color:"#257e6d"},
+  {id:"inv_income",type:"income",label:"Výnosy z investic",icon:"piggy-bank",color:"#2573e9"},
+  {id:"other_inc",type:"income",label:"Jiné",icon:"dots-three-outline",color:"#518fcd"},
 ];
 // Výdaje mají teplé barvy, příjmy studené – žádná se neopakuje v obou.
-const PAL_EXP=["#6D28D9","#A855F7","#D946EF","#E11D8F","#DB2777","#FB7185","#EF4444","#B91C1C","#F97316","#C2410C","#F59E0B","#E0B000","#A16207","#7C2D12"];
-const PAL_INC=["#16A34A","#65A30D","#4D7C0F","#059669","#14B8A6","#0F766E","#0891B2","#0EA5E9","#2563EB","#1D4ED8","#475569","#334155"];
+// Barvy jsou vybrané tak, aby je oko dobře rozlišilo (vzdálenost v OKLab aspoň 10) a bílý obrázek v nich byl vidět.
+const PAL_EXP=["#d62828","#e96025","#b08111","#79630c","#a2462f","#792d0c","#d05da2","#b21f77","#790c6e","#a25dd0","#6111b0","#3b3f46"];
+const PAL_INC=["#10a210","#257e6d","#518fcd","#2573e9"];
 function palOf(type){return type==="income"?PAL_INC:PAL_EXP;}
-// Nabídka v úpravě kategorie: celé spektrum (24 odstínů, světlá/sytá/tmavá) a řada šedých.
+// Bílý obrázek musí být v kolečku vždy vidět: moc světlá barva se ztmaví (kontrast aspoň 3,3 : 1), zářivá se zklidní.
+const toneCache={};
+function luma(hex){const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*r+.7152*g+.0722*b;}
+function tone(hex){
+  if(toneCache[hex])return toneCache[hex];
+  if(!/^#[0-9a-f]{6}$/i.test(hex))return hex;
+  const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;
+  let l=(mx+mn)/2,s=d?d/(1-Math.abs(2*l-1)):0,h=!d?0:mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4,out=hex;
+  if(s>.88&&l>.4){s=.88;out=hslHex(h*60,s,l);}
+  while(1.05/(luma(out)+.05)<3.3&&l>.1){l-=.01;out=hslHex(h*60,s,l);}
+  return toneCache[hex]=out;
+}
+
 function hslHex(h,s,l){
   const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,"0");};
   return "#"+f(0)+f(8)+f(4);
 }
-const SPECTRUM=[...[.6,.46,.32].flatMap(l=>Array.from({length:24},(_,i)=>hslHex(i*15,.85,l))),...[.72,.62,.53,.45,.37,.29,.21,.12].map(l=>hslHex(220,.09,l))];
+// Nabídka v úpravě kategorie: barvy obou škál a pět volných.
+const SPECTRUM=[...PAL_EXP.slice(0,10),"#6a51cd","#6111b0","#28328a","#2c6196",...["#2573e9","#518fcd","#257e6d","#10a210","#0b6b0b","#7a7f88","#3b3f46"]];
 // Barva uložená dříve, která do škály nepatří, se při zobrazení nahradí (data se nemění). Barva vybraná z nabídky (pick) platí vždy.
 function catColor(c,color){
   const pal=palOf(c.type);
@@ -706,7 +722,7 @@ function DoubkSVG({size=24}){
   );
 }
 function CatBadge({cat,size=40}){
-  return e("span",{className:"cic",style:{"--c":cat.color,width:size,height:size}},
+  return e("span",{className:"cic",style:{"--c":tone(cat.color),width:size,height:size}},
     cat.icon==="doubek"?e(DoubkSVG,{size:Math.round(size*.6)}):e(Icon,{n:cat.icon,size:Math.round(size*.55)}));
 }
 
@@ -738,7 +754,7 @@ function Toggle({on,onChange,title,sub}){
 function Field({label,children}){return e("div",null,e("span",{className:"lbl"},label),children);}
 function CatGrid({cats,value,onChange}){
   return e("div",{className:"catgrid"},
-    ...cats.map(c=>e("button",{key:c.id,className:"catbtn"+(value===c.id?" on":""),style:{"--c":c.color},onClick:()=>onChange(c.id),"aria-pressed":value===c.id},
+    ...cats.map(c=>e("button",{key:c.id,className:"catbtn"+(value===c.id?" on":""),style:{"--c":tone(c.color)},onClick:()=>onChange(c.id),"aria-pressed":value===c.id},
       e(CatBadge,{cat:c,size:42}),c.label)));
 }
 function DateField({value,onChange}){
@@ -1057,26 +1073,28 @@ function HelpList(){
 function CatSheet({cat,isNew,newType,used,onSave,onReset,onClose}){
   const builtin=!isNew&&BUILTIN_CATS.find(c=>c.id===cat.id);
   const [label,setLabel]=useState(cat?cat.label:"");
-  const taken=c=>used.includes(c.toLowerCase());
-  const [color,setColor]=useState(cat?cat.color:palOf(newType).find(c=>!taken(c))||SPECTRUM.find(c=>!taken(c)));
+  // used = barvy ostatních kategorií. Výběrem obsazené barvy si obě kategorie barvy prohodí.
+  const holder=c=>used.find(u=>u.color.toLowerCase()===c.toLowerCase());
+  const [color,setColor]=useState(cat?cat.color:SPECTRUM.find(c=>!holder(c))||SPECTRUM[0]);
   const [icon,setIcon]=useState(cat?cat.icon:"tag");
   const [hidden,setHidden]=useState(cat?!!cat.hidden:false);
   const [err,setErr]=useState("");
   const groups=cat&&cat.id==="doubek"?[["Vlastní",["doubek"]],...ICON_GROUPS]:ICON_GROUPS;
   const preview={label:label||"Nová kategorie",color,icon};
-  function save(){if(!label.trim()){setErr("Zadej název kategorie.");return;}if(taken(color)){setErr("Tuhle barvu už má jiná kategorie.");return;}
+  function save(){if(!label.trim()){setErr("Zadej název kategorie.");return;}if(isNew&&holder(color)){setErr("Tuhle barvu už má "+holder(color).label+". Vyber jinou.");return;}
     onSave({label:label.trim(),color,icon,hidden,...(isNew||color!==cat.color||cat.pick?{pick:true}:{})});}
   return e(Sheet,{title:isNew?"Nová kategorie":"Upravit kategorii",onClose,footer:e("button",{className:"btn",onClick:save},"Uložit")},
     e("div",{style:{display:"flex",alignItems:"center",gap:12}},e(CatBadge,{cat:preview,size:52}),
       e("div",null,e("div",{style:{fontWeight:700,fontSize:17}},preview.label),e("div",{className:"muted",style:{fontSize:13}},(isNew?newType:cat.type)==="income"?"Příjem":(cat&&cat.type==="both"?"Výdaj i příjem":"Výdaj")))),
     e(Field,{label:"Název"},e("input",{className:"inp",id:"cat-label",value:label,onChange:ev=>{setLabel(ev.target.value);setErr("");}})),
     err&&e("div",{className:"err"},err),
-    // Barvy, které už mají jiné kategorie, se nenabízejí.
     e(Field,{label:"Barva"},
-      e("div",{className:"spectrum"},...SPECTRUM.filter(c=>!taken(c)).map(c=>e("button",{key:c,className:"swatch"+(color===c?" on":""),style:{"--c":c},"aria-label":"Barva "+c,onClick:()=>{setColor(c);setErr("");}}))),
+      e("div",{className:"spectrum"},...SPECTRUM.map(c=>{const u=holder(c);return e("button",{key:c,className:"swatch"+(color.toLowerCase()===c?" on":""),style:{"--c":c},"aria-label":"Barva "+c+(u?", má ji "+u.label:""),onClick:()=>{setColor(c);setErr("");}},
+        u&&(u.icon==="doubek"?e(DoubkSVG,{size:18}):e(Icon,{n:u.icon,size:18})));})),
+      e("div",{className:"muted",style:{fontSize:13,marginTop:8}},!isNew&&holder(color)?"Barvu má "+holder(color).label+". Po uložení si je prohodí.":"Barvy s obrázkem už mají jiné kategorie."),
       e("label",{className:"toggle",style:{marginTop:10,cursor:"pointer"}},e("div",{className:"main"},e("b",null,"Vlastní barva")),
         e("input",{type:"color",id:"cat-color",value:color.toLowerCase(),onChange:ev=>{setColor(ev.target.value);setErr("");},style:{width:44,height:32,border:"none",background:"none",padding:0}}))),
-    ...groups.map(([label,icons])=>e(Field,{key:label,label:"Obrázek: "+label},e("div",{className:"icongrid"},...icons.map(n=>e("button",{key:n,className:"iconopt"+(icon===n?" on":""),style:{"--c":color},"aria-label":n,onClick:()=>setIcon(n)},
+    ...groups.map(([label,icons])=>e(Field,{key:label,label:"Obrázek: "+label},e("div",{className:"icongrid"},...icons.map(n=>e("button",{key:n,className:"iconopt"+(icon===n?" on":""),style:{"--c":tone(color)},"aria-label":n,onClick:()=>setIcon(n)},
       n==="doubek"?e(DoubkSVG,{size:24}):e(Icon,{n,size:24})))))),
     e(Toggle,{on:hidden,onChange:setHidden,title:"Skrýt v nabídce",sub:"Staré záznamy zůstanou, jen ji nebudeš vybírat u nových."}),
     builtin&&e("button",{className:"link-danger",style:{color:"var(--muted)"},onClick:onReset},"Vrátit původní název, barvu a ikonu")
@@ -1252,7 +1270,7 @@ function App(){
   // Řádek s ikonou, názvem a částkou (Domů, Majetek, Analýza). S onClick je z něj tlačítko.
   function infoRow(key,icon,color,ttl,amt,{small,cls,onClick}={}){
     return e(onClick?"button":"div",{key,className:"row",onClick},
-      e("span",{className:"cic",style:{"--c":color,width:38,height:38}},e(Icon,{n:icon,size:21})),
+      e("span",{className:"cic",style:{"--c":tone(color),width:38,height:38}},e(Icon,{n:icon,size:21})),
       e("div",{className:"main"},e("div",{className:"ttl"},ttl)),
       e("div",{className:"amt num "+(cls||"")},amt,small));
   }
@@ -1379,7 +1397,13 @@ function App(){
   function deleteRule(r){upd(d=>({...d,recurring:d.recurring.filter(x=>x.id!==r.id)}));closeSheet();setToast("Smazáno");}
   function saveCat(cat,vals,isNew,newType){
     upd(d=>{
-      const c=d.categories;
+      let c=d.categories;
+      // Obsazená barva: kategorie, která ji měla, dostane tu uvolněnou.
+      const other=!isNew&&vals.color!==cat.color&&[...catList("expense",c,true),...catList("income",c,true)].find(x=>x.id!==cat.id&&x.color.toLowerCase()===vals.color.toLowerCase());
+      if(other){
+        const sw={color:cat.color,pick:true};
+        c=c.custom.some(x=>x.id===other.id)?{...c,custom:c.custom.map(x=>x.id===other.id?{...x,...sw}:x)}:{...c,overrides:{...c.overrides,[other.id]:{...(c.overrides[other.id]||{}),...sw}}};
+      }
       if(isNew)return {...d,categories:{...c,custom:[...c.custom,{id:"c_"+newId(),type:newType,...vals}]}};
       if(c.custom.some(x=>x.id===cat.id))return {...d,categories:{...c,custom:c.custom.map(x=>x.id===cat.id?{...x,...vals}:x)}};
       return {...d,categories:{...c,overrides:{...c.overrides,[cat.id]:vals}}};
@@ -1492,7 +1516,7 @@ function App(){
     return [
       e(Seg,{key:"seg",cls:"exp",value:anaType,onChange:v=>{setAnaType(v);setSelCat(null);},options:[{v:"expense",l:"Výdaje",c:"e"},{v:"income",l:"Příjmy",c:"i"}]}),
       cats.length>0&&e("div",{key:"stack",className:"stack",role:"img","aria-label":"Podíl kategorií"},
-        ...stack.map(c=>e("i",{key:c.id,style:{flex:c.value,background:c.color}})),rest>0&&e("i",{key:"rest",style:{flex:rest,background:"var(--line)"}})),
+        ...stack.map(c=>e("i",{key:c.id,style:{flex:c.value,background:tone(c.color)}})),rest>0&&e("i",{key:"rest",style:{flex:rest,background:"var(--line)"}})),
       cats.length===0?e("div",{key:"empty",className:"card"},e("div",{className:"empty"},exp?"Tento měsíc zatím žádné výdaje.":"Tento měsíc zatím žádné příjmy.")):
       e("div",{key:"tiles",className:"ctiles"},
         // Seznam plateb se vloží pod řadu, ve které je otevřená dlaždice.
@@ -1626,7 +1650,7 @@ function App(){
     return [
       e("div",{key:"sum",className:"card flush"},
         e("div",{className:"row"},
-          e("span",{className:"cic",style:{"--c":"#C98500",width:38,height:38}},e(Icon,{n:"island",size:21})),
+          e("span",{className:"cic",style:{"--c":"#B8720A",width:38,height:38}},e(Icon,{n:"island",size:21})),
           e("div",{className:"main"},e("div",{className:"ttl"},"Celkem zaplaceno"),e("div",{className:"sub"},"Chorvatsko · nepočítá se do majetku")),
           e("div",{className:"amt num"},fmtCZK(sumCZK),e("small",null,fmtMoney(sumEUR,"EUR"))))),
       e("div",{key:"hsec",className:"sec"},e("h3",null,"Položky"),e("button",{onClick:()=>setSheet({k:"house"})},"+ Přidat")),
@@ -1737,7 +1761,7 @@ function App(){
       }),
     sheet&&sheet.k==="rule"&&e(RuleSheet,{rule:sheet.rule||null,data,onClose:closeSheet,onSave:saveRule,onDelete:deleteRule}),
     sheet&&sheet.k==="cat"&&e(CatSheet,{cat:sheet.cat||null,isNew:!!sheet.isNew,newType:sheet.newType,onClose:closeSheet,
-      used:[...new Set([...catList("expense",cfg,true),...catList("income",cfg,true)])].filter(c=>!sheet.cat||c.id!==sheet.cat.id).map(c=>c.color.toLowerCase()),onSave:v=>saveCat(sheet.cat,v,!!sheet.isNew,sheet.newType),onReset:()=>resetCat(sheet.cat)}),
+      used:[...new Set([...catList("expense",cfg,true),...catList("income",cfg,true)])].filter(c=>!sheet.cat||c.id!==sheet.cat.id),onSave:v=>saveCat(sheet.cat,v,!!sheet.isNew,sheet.newType),onReset:()=>resetCat(sheet.cat)}),
     sheet&&sheet.k==="house"&&e(HouseSheet,{row:sheet.row||null,onClose:closeSheet,onSave:v=>saveHouse(sheet.row||null,v),
       onDelete:r=>{removeHouse(r.id);closeSheet();setToast("Smazáno");}}),
     sheet&&sheet.k==="btc"&&e(BtcSheet,{btc,added:btcAdded,onClose:closeSheet,
